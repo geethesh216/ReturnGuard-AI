@@ -1,0 +1,55 @@
+
+{
+  "orders": [
+    {
+      "order_id": "RG1001",
+      "customer_name": "Aarav Sharma",
+      "item_name": "Cotton T-Shirt",
+      "category": "clothing",
+      "purchase_date": "2026-11-28",
+      "price": 799,
+      "returnable": true,
+      "status": "delivered"
+    },
+    {
+      "order_id": "RG1002",
+      "customer_name": "Meera Iyer",
+      "item_name": "Wireless Earbuds",
+      "category": "electronics",
+      "purchase_date": "2026-11-20",
+      "price": 2499,
+      "returnable": true,
+      "status": "delivered"
+    },
+    {
+      "order_id": "RG1003",
+      "customer_name": "Rohan Kumar",
+      "item_name": "Face Serum",
+      "category": "personal_care",
+      "purchase_date": "2026-11-29",
+      "price": 499,
+      "returnable": false,
+      "status": "delivered"
+    },
+    {
+      "order_id": "RG1004",
+      "customer_name": "Diya Rao",
+      "item_name": "Running Shoes",
+      "category": "footwear",
+      "purchase_date": "2026-11-10",
+      "price": 1999,
+      "returnable": true,
+      "status": "delivered"
+    },
+    {
+      "order_id": "RG1005",
+      "customer_name": "Kabir Das",
+      "item_name": "Ceramic Mug",
+      "category": "home",
+      "purchase_date": "2026-11-30",
+      "price": 399,
+      "returnable": true,
+      "status": "delivered"
+    }
+  ]
+}
