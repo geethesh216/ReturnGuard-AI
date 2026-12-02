@@ -1,3 +1,4 @@
+
 import streamlit as st
 import json
 import re
@@ -569,360 +570,125 @@ Customer Support Team
 
 
 # =====================================================
-# 10. AESTHETIC USER INTERFACE
+# 10. APPLICATION HEADER
 # =====================================================
 
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+st.title("📦 ReturnGuard AI 3.0")
 
-:root {
-    --rg-ink: #292631;
-    --rg-muted: #77727D;
-    --rg-rose: #B86F83;
-    --rg-rose-dark: #96566A;
-    --rg-blush: #F7EDEF;
-    --rg-blush-2: #FCF6F6;
-    --rg-line: #EEE4E6;
-    --rg-card: #FFFFFF;
-}
+st.subheader(
+    "Gemini-Powered D2C Return Eligibility & Dispatch Agent"
+)
 
-html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
-}
+st.write(
+    "Automating customer return verification, "
+    "image assessment and reverse pickup decisions."
+)
 
-.stApp {
-    background: #FBF9F8;
-    color: var(--rg-ink);
-}
-
-.block-container {
-    max-width: 1180px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-
-h1, h2, h3 {
-    font-family: 'Manrope', sans-serif !important;
-    color: var(--rg-ink);
-}
-
-[data-testid="stSidebar"] {
-    background: #F6EFF0;
-    border-right: 1px solid var(--rg-line);
-}
-
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: var(--rg-ink);
-}
-
-div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid var(--rg-line);
-    padding: 16px;
-    border-radius: 15px;
-}
-
-div[data-testid="stMetricLabel"] {
-    color: var(--rg-muted);
-}
-
-div[data-testid="stMetricValue"] {
-    color: var(--rg-ink);
-}
-
-.stButton > button,
-.stDownloadButton > button {
-    border-radius: 11px;
-    border: 1px solid #D9B8C1;
-    background: var(--rg-rose);
-    color: white;
-    font-weight: 600;
-    min-height: 2.7rem;
-}
-
-.stButton > button:hover,
-.stDownloadButton > button:hover {
-    background: var(--rg-rose-dark);
-    color: white;
-    border-color: var(--rg-rose-dark);
-}
-
-.stTextInput input,
-.stTextArea textarea,
-[data-baseweb="select"] > div {
-    border-radius: 10px !important;
-    border-color: #E8DADD !important;
-    background: #FFFFFF !important;
-}
-
-[data-testid="stFileUploader"] {
-    background: white;
-    border: 1px dashed #D9B8C1;
-    border-radius: 14px;
-    padding: 12px;
-}
-
-.rg-hero {
-    background: linear-gradient(
-        115deg,
-        #F5E8EB 0%,
-        #FCF7F6 60%,
-        #F2E9EC 100%
-    );
-    border: 1px solid #EEDDE1;
-    border-radius: 22px;
-    padding: 27px 30px;
-    margin-bottom: 24px;
-}
-
-.rg-brand {
-    color: #8E596A;
-    letter-spacing: 2px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.rg-hero-title {
-    font-family: 'Manrope', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: #302A32;
-    margin: 7px 0 4px;
-}
-
-.rg-subtitle {
-    color: #756C74;
-    font-size: 14px;
-}
-
-.rg-card {
-    background: white;
-    border: 1px solid var(--rg-line);
-    border-radius: 17px;
-    padding: 19px 20px;
-    margin: 9px 0 15px;
-    box-shadow: 0 3px 14px rgba(68, 42, 52, .035);
-}
-
-.rg-card-title {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    color: #39313A;
-    margin-bottom: 10px;
-}
-
-.rg-label {
-    color: #8B8188;
-    font-size: 11px;
-    letter-spacing: .7px;
-    text-transform: uppercase;
-    font-weight: 700;
-}
-
-.rg-value {
-    color: #302A32;
-    font-size: 15px;
-    font-weight: 600;
-    margin-top: 4px;
-    overflow-wrap: anywhere;
-}
-
-.rg-muted {
-    color: var(--rg-muted);
-    font-size: 13px;
-    line-height: 1.55;
-}
-
-.rg-status {
-    border-radius: 15px;
-    padding: 18px 20px;
-    margin: 12px 0 18px;
-}
-
-.rg-approved {
-    background: #EDF5EF;
-    border: 1px solid #D5E8D9;
-    color: #326344;
-}
-
-.rg-rejected {
-    background: #F9EEEE;
-    border: 1px solid #EED7D7;
-    color: #914D52;
-}
-
-.rg-review {
-    background: #F8F2E8;
-    border: 1px solid #EDE1C9;
-    color: #826332;
-}
-
-.rg-status-title {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 800;
-    font-size: 19px;
-    margin-bottom: 4px;
-}
-
-.rg-pill {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    background: #F5E9EC;
-    color: #925D6D;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.rg-divider {
-    height: 1px;
-    background: #F0E7E9;
-    margin: 14px 0;
-}
-
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-footer {
-    visibility: hidden;
-}
-</style>
-""", unsafe_allow_html=True)
+st.info(
+    "Demo environment: Uses mock order history. "
+    "Pickup tickets and vouchers are simulated."
+)
 
 
 # =====================================================
-# 11. SIDEBAR
+# 11. SIDEBAR POLICY
 # =====================================================
 
 with st.sidebar:
 
-    st.markdown(
-        "<div class='rg-brand'>RETURNGUARD AI</div>",
-        unsafe_allow_html=True
-    )
+    st.header("⚙️ Store Return Policy")
 
-    st.markdown("## Return policy")
+    st.write("📅 Return window: 7 days")
 
-    st.markdown("**7 days** · Return window")
-    st.markdown("**Used items** · Non-returnable")
-    st.markdown("**Personal care** · Non-returnable")
-    st.markdown("**Uncertain evidence** · Human review")
-    st.markdown("**Replacement** · 5% bonus credit")
+    st.write("🚫 Used items: Non-returnable")
+
+    st.write("🚫 Personal care: Non-returnable")
+
+    st.write("📷 Uncertain evidence: Human review")
+
+    st.write("🎁 Replacement: 5% bonus credit")
 
     st.divider()
 
-    st.caption("Powered by Gemini · Demo environment")
+    st.caption("Powered by Google Gemini + Python")
 
 
 # =====================================================
-# 12. MAIN HEADER
-# =====================================================
-
-st.markdown("""
-<div class="rg-hero">
-    <div class="rg-brand">RETURNS INTELLIGENCE STUDIO</div>
-    <div class="rg-hero-title">Returns, made simpler.</div>
-    <div class="rg-subtitle">
-        AI-powered return verification and dispatch management
-        for D2C support teams.
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-
-# =====================================================
-# 13. LOAD ORDERS
+# 12. CUSTOMER INPUT
 # =====================================================
 
 orders = load_orders()
 
+st.header("1. Customer Return Request")
 
-# =====================================================
-# 14. CUSTOMER REQUEST FORM
-# =====================================================
+customer_message = st.text_area(
+    "Customer Message",
 
-st.markdown(
-    "<div class='rg-card-title'>01 · Customer return request</div>",
-    unsafe_allow_html=True
+    placeholder=(
+        "Example: I want to return order RG1001 "
+        "because the Cotton T-Shirt is the wrong size."
+    ),
+
+    height=130
 )
 
-left, right = st.columns([1.45, 1], gap="large")
+manual_order_id = st.text_input(
+    "Order ID (optional override)",
 
+    placeholder="RG1001"
+)
 
-with left:
+resolution_override = st.selectbox(
+    "Preferred Resolution",
 
-    customer_message = st.text_area(
-        "Customer message",
-        placeholder=(
-            "Example: I want to return order RG1001 because "
-            "the Cotton T-Shirt is the wrong size. It is unused "
-            "and the tags are attached."
-        ),
-        height=145,
-        label_visibility="visible"
+    [
+        "Use customer message",
+        "Replacement",
+        "Bank refund"
+    ]
+)
+
+uploaded_image = st.file_uploader(
+    "Upload product photograph",
+
+    type=["jpg", "jpeg", "png"]
+)
+
+if uploaded_image:
+
+    st.image(
+        uploaded_image,
+
+        caption="Customer product photograph",
+
+        width=300
     )
-
-    manual_order_id = st.text_input(
-        "Order ID (optional override)",
-        placeholder="RG1001"
-    )
-
-
-with right:
-
-    resolution_override = st.selectbox(
-        "Preferred resolution",
-        [
-            "Use customer message",
-            "Replacement",
-            "Bank refund"
-        ]
-    )
-
-    uploaded_image = st.file_uploader(
-        "Product photograph",
-        type=["jpg", "jpeg", "png"],
-        help="Upload a clear photo of the returned item."
-    )
-
-    if uploaded_image:
-
-        st.image(
-            uploaded_image,
-            caption="Uploaded product photograph",
-            use_container_width=True
-        )
-
 
 st.caption(
-    "Photo assessment is supporting evidence only; "
-    "a photograph cannot prove that an item was never used."
+    "Gemini analyzes product photographs. "
+    "Visual assessments are supporting evidence, "
+    "not proof of prior use."
 )
 
 
-run_agent = st.button(
-    "✦  Analyze return request",
+# =====================================================
+# 13. RUN AGENT
+# =====================================================
+
+if st.button(
+    "🤖 Analyze Return with Gemini",
+
     type="primary",
+
     use_container_width=True
-)
-
-
-# =====================================================
-# 15. RUN AI AGENT
-# =====================================================
-
-if run_agent:
+):
 
     st.session_state.pop("agent_result", None)
 
     if not customer_message.strip():
 
         st.error(
-            "Please enter the customer's return message."
+            "Please enter the customer return message."
         )
 
     elif not orders:
@@ -937,8 +703,10 @@ if run_agent:
 
             client = get_gemini_client()
 
+            # Customer message extraction
+
             with st.spinner(
-                "Understanding the customer request..."
+                "Gemini is extracting customer information..."
             ):
 
                 extracted = extract_customer_details(
@@ -946,6 +714,7 @@ if run_agent:
                     customer_message
                 )
 
+            # Order ID normalization
 
             raw_order_id = (
                 manual_order_id
@@ -953,45 +722,51 @@ if run_agent:
                 else extracted.get("order_id")
             )
 
-            order_id = normalize_order_id(raw_order_id)
-
+            order_id = normalize_order_id(
+                raw_order_id
+            )
 
             if not order_id:
 
                 st.error(
                     "Order ID could not be identified. "
-                    "Please enter an ID such as RG1001."
+                    "Please enter a valid ID such as RG1001."
                 )
 
                 st.stop()
 
+            # Find order
 
-            order = find_order(order_id, orders)
-
+            order = find_order(
+                order_id,
+                orders
+            )
 
             if not order:
 
                 st.error(
                     f"Order {order_id} was not found. "
-                    "No pickup ticket was generated."
+                    "No pickup ticket generated."
                 )
 
                 st.stop()
 
+            # Database is the source of truth
 
             extracted["item_name"] = order["item_name"]
 
+            # Determine resolution
 
             if resolution_override == "Use customer message":
 
                 resolution = str(
-                    extracted.get("resolution") or "Bank refund"
+                    extracted.get("resolution")
+                    or "Bank refund"
                 ).strip()
 
             else:
 
                 resolution = resolution_override
-
 
             if resolution not in [
                 "Replacement",
@@ -1000,6 +775,7 @@ if run_agent:
 
                 resolution = "Bank refund"
 
+            # Safe Gemini fields
 
             reason = str(
                 extracted.get("return_reason") or ""
@@ -1009,15 +785,16 @@ if run_agent:
                 extracted.get("photo_notes") or ""
             )
 
+            # Image analysis
 
             image_result = None
-            image_error = None
 
+            image_error = None
 
             if uploaded_image:
 
                 with st.spinner(
-                    "Reviewing the product photograph..."
+                    "Gemini is analyzing the product photograph..."
                 ):
 
                     try:
@@ -1031,6 +808,7 @@ if run_agent:
 
                         image_error = str(error)
 
+            # Independent policy engine
 
             decision = evaluate_return(
                 order,
@@ -1040,6 +818,7 @@ if run_agent:
                 image_result
             )
 
+            # Store result
 
             st.session_state["agent_result"] = {
 
@@ -1057,21 +836,18 @@ if run_agent:
 
             }
 
-
         except Exception as error:
 
             st.error(
-                "The AI analysis could not be completed. "
+                "Gemini processing failed. "
                 "No automatic approval was issued."
             )
 
-            with st.expander("Technical details"):
-
-                st.text(str(error))
+            st.code(str(error))
 
 
 # =====================================================
-# 16. DISPLAY RESULTS
+# 14. DISPLAY RESULTS
 # =====================================================
 
 if "agent_result" in st.session_state:
@@ -1086,461 +862,161 @@ if "agent_result" in st.session_state:
 
     image_result = result["image_result"]
 
-    status = decision["status"]
+    st.divider()
 
+    # Extracted information
 
-    st.markdown(
-        "<div class='rg-divider'></div>"
-        "<div class='rg-card-title'>02 · Return assessment</div>",
-        unsafe_allow_html=True
-    )
+    st.header("2. Extracted Customer Information")
 
+    st.json({
 
-    # Order summary metrics
+        "order_id": order["order_id"],
 
-    a, b, c = st.columns(3)
+        "item_name": order["item_name"],
 
-    with a:
+        "return_reason": extracted.get("return_reason"),
+
+        "photo_notes": extracted.get("photo_notes"),
+
+        "resolution": result["resolution"],
+
+        "extraction_confidence": extracted.get(
+            "extraction_confidence"
+        )
+
+    })
+
+    # Order information
+
+    st.subheader("Verified Order Details")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
 
         st.metric(
             "Order ID",
             order["order_id"]
         )
 
-    with b:
+    with col2:
 
         st.metric(
             "Product",
             order["item_name"]
         )
 
-    with c:
+    with col3:
 
         age = decision["order_age"]
 
         st.metric(
-            "Purchase age",
+            "Order Age",
             f"{age} days" if age is not None else "Unknown"
         )
 
+    # Image analysis
 
-    # Customer information card
-
-    st.markdown(
-        "<div class='rg-card'>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "<div class='rg-card-title'>Customer information</div>",
-        unsafe_allow_html=True
-    )
-
-
-    d1, d2 = st.columns(2)
-
-
-    with d1:
-
-        st.markdown(
-            f"""
-            <div class='rg-label'>Customer</div>
-            <div class='rg-value'>
-                {order.get('customer_name', 'Not available')}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-
-        reason = str(
-            extracted.get("return_reason") or ""
-        ).strip()
-
-
-        st.markdown(
-            f"""
-            <div class='rg-label' style='margin-top:13px'>
-                Return reason
-            </div>
-            <div class='rg-value'>
-                {reason if reason else 'Not provided'}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-
-    with d2:
-
-        st.markdown(
-            f"""
-            <div class='rg-label'>Requested resolution</div>
-            <div class='rg-value'>
-                {result['resolution']}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-
-        confidence = str(
-            extracted.get("extraction_confidence") or "Not available"
-        ).title()
-
-
-        st.markdown(
-            f"""
-            <div class='rg-label' style='margin-top:13px'>
-                Extraction confidence
-            </div>
-            <div class='rg-value'>
-                {confidence}
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-
-    st.markdown(
-        "</div>",
-        unsafe_allow_html=True
-    )
-
-
-    # Product image assessment card
-
-    st.markdown(
-        "<div class='rg-card'>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "<div class='rg-card-title'>Product image assessment</div>",
-        unsafe_allow_html=True
-    )
-
+    st.header("3. Product Image Assessment")
 
     if image_result:
 
-        condition = str(
-            image_result.get("visible_condition") or "unclear"
-        ).replace("_", " ").title()
-
-        observations = str(
-            image_result.get("observations") or "No observations returned."
-        )
-
-        image_confidence = str(
-            image_result.get("confidence") or "low"
-        ).title()
-
-        human_review = image_result.get(
-            "human_review_required",
-            True
-        )
-
-
-        x, y = st.columns([1, 2])
-
-
-        with x:
-
-            st.markdown(
-                f"""
-                <div class='rg-label'>Visible condition</div>
-                <div class='rg-value'>{condition}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-            st.markdown(
-                f"""
-                <div class='rg-label' style='margin-top:12px'>
-                    Confidence
-                </div>
-                <div class='rg-value'>{image_confidence}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-        with y:
-
-            st.markdown(
-                f"""
-                <div class='rg-label'>AI observations</div>
-                <div class='rg-muted'>{observations}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-        st.caption(
-            "Human verification: Required"
-            if human_review
-            else "Human verification: Not flagged by image assessment"
-        )
-
+        st.json(image_result)
 
     elif result["image_error"]:
 
         st.warning(
-            "Image analysis could not be completed. "
-            "The request has not been automatically approved."
+            "Image analysis failed: "
+            + result["image_error"]
         )
-
 
     else:
 
-        st.info(
-            "No photograph was provided. Manual review is required."
+        st.warning(
+            "No product photograph was supplied."
         )
 
+    st.divider()
 
-    st.markdown(
-        "</div>",
-        unsafe_allow_html=True
-    )
+    # Decision
 
+    st.header("4. Agent Decision")
 
-    # =================================================
-    # APPROVED RETURN
-    # =================================================
+    status = decision["status"]
 
     if status == "Approved":
 
-        st.markdown(
-            """
-            <div class='rg-status rg-approved'>
-                <div class='rg-status-title'>
-                    ✓ RETURN APPROVED
-                </div>
-                <div>
-                    All configured return-policy checks passed.
-                    A demo reverse-pickup ticket is ready.
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.success("✅ RETURN APPROVED")
 
+        st.write(
+            "All predefined return-policy checks passed."
+        )
 
         ticket = generate_pickup_ticket(
             order,
             result["resolution"]
         )
 
-
-        st.markdown(
-            "<div class='rg-card'>",
-            unsafe_allow_html=True
+        st.subheader(
+            "🚚 Reverse Pickup Dispatch Ticket"
         )
 
-        st.markdown(
-            "<div class='rg-card-title'>Reverse pickup dispatch</div>",
-            unsafe_allow_html=True
+        st.json(ticket)
+
+        st.download_button(
+
+            "⬇️ Download Pickup Ticket",
+
+            data=json.dumps(
+                ticket,
+                indent=4
+            ),
+
+            file_name=f"{ticket['ticket_id']}.json",
+
+            mime="application/json"
+
         )
-
-
-        t1, t2 = st.columns(2)
-
-
-        with t1:
-
-            st.markdown(
-                f"""
-                <div class='rg-label'>Dispatch ticket</div>
-                <div class='rg-value'>{ticket['ticket_id']}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-            st.markdown(
-                f"""
-                <div class='rg-label' style='margin-top:12px'>
-                    Order
-                </div>
-                <div class='rg-value'>{ticket['order_id']}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-        with t2:
-
-            st.markdown(
-                f"""
-                <div class='rg-label'>Pickup status</div>
-                <div class='rg-value'>{ticket['pickup_status']}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-            st.markdown(
-                f"""
-                <div class='rg-label' style='margin-top:12px'>
-                    Resolution
-                </div>
-                <div class='rg-value'>{ticket['resolution']}</div>
-                """,
-                unsafe_allow_html=True
-            )
-
-
-        st.markdown(
-            "</div>",
-            unsafe_allow_html=True
-        )
-
-
-        # Replacement bonus credit
 
         if ticket["voucher_code"]:
 
-            v1, v2 = st.columns([1, 2])
+            st.success(
+                "🎁 Replacement bonus credit: "
+                f"₹{ticket['bonus_store_credit']:.2f}"
+            )
 
+            st.write("Your demo voucher code:")
 
-            with v1:
+            st.code(ticket["voucher_code"])
 
-                st.metric(
-                    "5% replacement credit",
-                    f"₹{ticket['bonus_store_credit']:.2f}"
-                )
+        else:
 
-
-            with v2:
-
-                st.markdown(
-                    """
-                    <div class='rg-card'>
-                        <div class='rg-label'>
-                            Bonus voucher code
-                        </div>
-                    """,
-                    unsafe_allow_html=True
-                )
-
-
-                st.markdown(
-                    f"""
-                    <div class='rg-value'
-                         style='font-size:19px;letter-spacing:1px'>
-                        {ticket['voucher_code']}
-                    </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
-
-
-        # Download pickup ticket
-
-        st.download_button(
-            "Download pickup ticket",
-            data=json.dumps(ticket, indent=2),
-            file_name=f"{ticket['ticket_id']}.json",
-            mime="application/json"
-        )
-
-
-        with st.expander("View technical dispatch payload"):
-
-            st.json(ticket)
-
-
-    # =================================================
-    # REJECTED RETURN
-    # =================================================
+            st.info(
+                "Bank refund selected. "
+                "No replacement voucher generated."
+            )
 
     elif status == "Rejected":
 
-        st.markdown(
-            """
-            <div class='rg-status rg-rejected'>
-                <div class='rg-status-title'>
-                    ✕ RETURN REJECTED
-                </div>
-                <div>
-                    The request does not meet the configured
-                    store return policy.
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.error("❌ RETURN REJECTED")
 
+        st.write("Policy violations:")
 
-        st.markdown(
-            """
-            <div class='rg-card'>
-                <div class='rg-card-title'>Policy reasons</div>
-            """,
-            unsafe_allow_html=True
-        )
+        for reason in decision["rejection_reasons"]:
 
-
-        for item in decision["rejection_reasons"]:
-
-            st.markdown(f"- {item}")
-
-
-        st.markdown(
-            "</div>",
-            unsafe_allow_html=True
-        )
-
-
-    # =================================================
-    # MANUAL REVIEW
-    # =================================================
+            st.write("• " + reason)
 
     else:
 
-        st.markdown(
-            """
-            <div class='rg-status rg-review'>
-                <div class='rg-status-title'>
-                    ! MANUAL REVIEW REQUIRED
-                </div>
-                <div>
-                    More information or human verification
-                    is needed before a return decision can be made.
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.warning("⚠️ MANUAL REVIEW REQUIRED")
 
+        st.write("The following checks need attention:")
 
-        st.markdown(
-            """
-            <div class='rg-card'>
-                <div class='rg-card-title'>
-                    Items requiring attention
-                </div>
-            """,
-            unsafe_allow_html=True
-        )
+        for reason in decision["review_reasons"]:
 
+            st.write("• " + reason)
 
-        for item in decision["review_reasons"]:
-
-            st.markdown(f"- {item}")
-
-
-        st.markdown(
-            "</div>",
-            unsafe_allow_html=True
-        )
-
-
-    # =================================================
-    # CUSTOMER EMAIL
-    # =================================================
+    # Email generation
 
     if status != "Approved":
 
@@ -1549,113 +1025,76 @@ if "agent_result" in st.session_state:
             + decision["review_reasons"]
         )
 
-
         email = generate_customer_email(
             order,
             all_reasons,
             status
         )
 
+        st.subheader("📧 Customer Explanation Email")
 
-        st.markdown(
-            "<div class='rg-card-title'>Customer communication</div>",
-            unsafe_allow_html=True
+        st.code(
+            email,
+            language="text"
         )
-
-
-        st.text_area(
-            "Customer email draft",
-            value=email,
-            height=210,
-            key="customer_email_preview"
-        )
-
 
         st.download_button(
-            "Download customer email",
+
+            "⬇️ Download Customer Email",
+
             data=email,
-            file_name=f"Return_Update_{order['order_id']}.txt",
+
+            file_name=(
+                f"Return_Update_{order['order_id']}.txt"
+            ),
+
             mime="text/plain"
+
         )
 
-
-        st.caption(
-            "No pickup ticket has been generated for this request."
+        st.info(
+            "No pickup ticket has been generated."
         )
-
-
-    # Technical information
-
-    with st.expander(
-        "View extracted AI data and policy evaluation"
-    ):
-
-        st.json({
-            "extracted_customer_details": extracted,
-            "policy_decision": decision,
-            "image_assessment": image_result
-        })
-
 
     st.caption(
-        "Demo environment: pickup tickets and vouchers are simulated. "
-        "Human verification is required for uncertain evidence."
+        "Demo tickets and vouchers are simulated. "
+        "Manual verification is required for uncertain cases."
     )
 
 
 # =====================================================
-# 17. MOCK ORDER HISTORY
+# 15. MOCK ORDER HISTORY
 # =====================================================
 
-with st.expander("View mock order history"):
+st.divider()
 
-    if orders:
+st.header("5. Mock Order History")
 
-        display_orders = [
+if orders:
 
-            {
-                "Order ID": item.get("order_id"),
-                "Customer": item.get("customer_name"),
-                "Product": item.get("item_name"),
-                "Category": item.get("category"),
-                "Purchase date": item.get("purchase_date"),
-                "Status": item.get("status"),
-                "Returnable": item.get("returnable")
-            }
+    st.dataframe(
+        orders,
 
-            for item in orders
+        use_container_width=True,
 
-        ]
+        hide_index=True
+    )
 
+else:
 
-        st.dataframe(
-            display_orders,
-            use_container_width=True,
-            hide_index=True
-        )
-
-
-    else:
-
-        st.warning(
-            "No order records available."
-        )
+    st.warning(
+        "No order records available."
+    )
 
 
 # =====================================================
-# 18. FOOTER
+# 16. FOOTER
 # =====================================================
 
-st.markdown(
-    """
-    <div style='
-        text-align:center;
-        color:#9A9096;
-        font-size:12px;
-        padding:25px 0 5px
-    '>
-        RETURNGUARD AI · GEMINI-POWERED D2C RETURN AUTOMATION
-    </div>
-    """,
-    unsafe_allow_html=True
+st.divider()
+
+st.caption(
+    "ReturnGuard AI 3.0 | "
+    "Gemini + Python + Streamlit | "
+    "D2C Return Automation"
 )
