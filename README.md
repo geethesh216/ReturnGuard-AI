@@ -487,12 +487,12 @@ This reduces the risk of incorrect approvals and unfair customer rejections.
 
 ## 16. Live Demo
 
-Streamlit Application: Coming soon
+Streamlit Application: https://returnguard-ai-jrtjzaxc5cqemmwp8i7jzq.streamlit.app/
 
 GitHub Repository:
 https://github.com/geethesh216/ReturnGuard-AI
 
-Demo Video: Coming soon
+Demo Video: https://youtu.be/LERC9_nCR5Q?si=U9LeJXTWr0lLMwut
 
 ---
 
